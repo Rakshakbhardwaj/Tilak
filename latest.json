@@ -1,0 +1,12 @@
+
+{
+  "version": "0.1.1",
+  "notes": "Adds in-app updates.",
+  "pub_date": "2026-12-22T12:00:00Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRUnpLR0RPcXdsN0xMMmtpMUJ3by9mNisyYXVuTXBaYVZSL291MFdTRXJkaHhxOXBjdVBPVjM4VHcrWUpDcFo2QWM4YkNCelNrMUhBaDdjamdRc3dnVjFmT3VvaDQ4Z2dFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTUxNTU5CWZpbGU6VGlsYWtfMC4xLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4xCmRlQ25KRk01SFBTdkNudm5xa1kzUnBaUm5NYVVrSlJPVUcrVnFWdlJ0Q2lZdENnZm8zV0FxcFBnMFIxNU5VNlpkVW5ZLytQUldzUXJETUZTNmxZQkR3PT0K",
+      "url": "https://github.com/Rakshakbhardwaj/Tilak/releases/download/v0.1.1/Tilak_0.1.1_x64-setup.exe"
+    }
+  }
+}

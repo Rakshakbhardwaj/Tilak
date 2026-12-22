@@ -31,7 +31,7 @@ import { useWeatherRefresh } from "../tools/weather/weatherStore";
 import { useCalendarAlerts } from "../tools/calendar/useCalendarAlerts";
 import { usePhoneEvents } from "../tools/phone/usePhoneEvents";
 import { useNotifLoad } from "../tools/notifications/notifStore";
-
+import { check } from "@tauri-apps/plugin-updater";
 
 const SPRING = { type: "spring", stiffness: 320, damping: 28 } as const;
 const ZOOM = 1.25;
@@ -202,7 +202,15 @@ export default function Notch() {
     }
     prevCharging.current = battery.charging;
   }, [battery?.charging]);
-
+  useEffect(() => {
+    const id = setTimeout(async () => {
+      try {
+        const u = await check();
+        if (u) useNotch.getState().showEvent(`Update ${u.version} available`);
+      } catch {}
+    }, 15000);
+    return () => clearTimeout(id);
+  }, []);
   /* ---- Which resting look to use ---- */
   type Rest = "normal" | "arrow" | "mini" | "island";
   let rest: Rest = "normal";

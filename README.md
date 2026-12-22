@@ -6,14 +6,14 @@
 
 Built with Rust, Tauri 2, React and SQLite. Private by design: no accounts, no analytics, no cloud.
 
-[![Release](https://img.shields.io/github/v/release/Rakshakbhardwaj/tilak?color=fb923c)](https://github.com/Rakshakbhardwaj/tilak/releases/latest)
+[![Release](https://img.shields.io/github/v/release/Rakshakbhardwaj/Tilak?color=fb923c)](https://github.com/Rakshakbhardwaj/Tilak/releases/latest)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4)
 ![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB)
 ![Rust](https://img.shields.io/badge/Rust-stable-000000)
 ![React](https://img.shields.io/badge/React-TypeScript-61DAFB)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-[**Download**](https://github.com/Rakshakbhardwaj/tilak/releases/latest) ·
+[**Download**](https://github.com/Rakshakbhardwaj/Tilak/releases/latest) ·
 [**Website**](https://Rakshakbhardwaj.github.io/Tilak/)
 
 <!-- Add a screenshot or GIF here: docs/hero.png -->
@@ -22,6 +22,7 @@ Built with Rust, Tauri 2, React and SQLite. Private by design: no accounts, no a
 </div>
 
 ## What it is
+
 
 Tilak sits at the top of the screen as a small black notch showing the time and battery. Hover it and it expands into a dashboard with a dock of tools: clipboard history, notes, timers, weather, music controls, screenshots, phone-to-PC file transfer and more. It is a native desktop app with real Windows integrations, not a web page in a frame.
 
@@ -98,7 +99,7 @@ src-tauri/src/
 
 ## Install
 
-Download `Tilak-Setup.exe` from [Releases](https://github.com/Rakshakbhardwaj/tilak/releases/latest). It installs for the current user, so no admin password is needed.
+Download `Tilak-Setup.exe` from [Releases](https://github.com/Rakshakbhardwaj/Tilak/releases/latest). It installs for the current user, so no admin password is needed.
 
 Windows may show "Windows protected your PC" because the installer is not code-signed yet. Choose **More info**, then **Run anyway**.
 
