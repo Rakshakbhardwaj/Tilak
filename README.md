@@ -14,7 +14,7 @@ Built with Rust, Tauri 2, React and SQLite. Private by design: no accounts, no a
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 [**Download**](https://github.com/Rakshakbhardwaj/tilak/releases/latest) ·
-[**Website**](https://Rakshakbhardwaj.github.io/tilak/)
+[**Website**](https://Rakshakbhardwaj.github.io/Tilak/)
 
 <!-- Add a screenshot or GIF here: docs/hero.png -->
 <img src="docs/hero.png" alt="Tilak notch expanded on the Windows desktop" width="760">
