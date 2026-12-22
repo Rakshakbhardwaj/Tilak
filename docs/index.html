@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tilak, a floating notch for Windows</title>
+<style>
+body{margin:0;font-family:system-ui,Segoe UI,sans-serif;background:#0b0b0e;color:#fff;text-align:center}
+main{max-width:720px;margin:0 auto;padding:72px 20px}
+h1{font-size:44px;margin:0 0 12px}
+p{color:#a0a0ab;font-size:18px;line-height:1.6}
+a.btn{display:inline-block;margin:24px 0;padding:14px 28px;border-radius:999px;background:#fb923c;color:#000;font-weight:700;text-decoration:none}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+li{background:#17171c;border-radius:14px;padding:14px;color:#ddd}
+small{color:#777}
+</style></head><body><main>
+<h1>Tilak</h1>
+<p>A floating notch for Windows that opens into 18 everyday tools. Private, fast, and free.</p>
+<a class="btn" href="https://github.com/YOUR-USERNAME/tilak/releases/latest">Download for Windows</a><br>
+<small>Windows 10 and 11 · Free · MIT license</small>
+<ul>
+<li>Clipboard history</li><li>Notes and reminders</li><li>Timers and focus</li>
+<li>Weather and calendar</li><li>Music controls</li><li>Phone to PC transfer</li>
+<li>Screenshots</li><li>System monitor</li><li>Screen time</li>
+</ul>
+</main></body></html><!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tilak: a floating notch for Windows</title>
+<meta name="description" content="Tilak is a floating notch for Windows 10 and 11 that opens into 18 everyday tools. Private, fast and free.">
+<style>
+@property --g{syntax:'<angle>';initial-value:0deg;inherits:false}
+:root{--bg:#060607;--pan:#111113;--ln:#232326;--tx:#ece9e4;--dim:#8f8b85;--a:#ff8a3d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;background:linear-gradient(#060607e6,#0600)}
+nav b{font-size:20px;letter-spacing:-.02em}
+nav div{display:flex;gap:22px;font-size:14px;color:var(--dim)}
+nav a{text-decoration:none}nav a:hover{color:var(--tx)}
+h1,h2{letter-spacing:-.035em;line-height:1.02;margin:0}
+h2{font-size:clamp(30px,4.4vw,56px)}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--a);color:#000;font-weight:700;text-decoration:none}
+.btn.o{background:none;color:var(--tx);border:1px solid #3a3a3f}
+.btn:hover{filter:brightness(1.1)}
+
+/* hero */
+.hero{height:230vh;position:relative}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;perspective:1500px}
+#hd{text-align:center;padding:0 5vw;margin-top:6vh;will-change:transform,opacity;z-index:2}
+#hd h1{font-size:clamp(38px,7.4vw,104px);font-weight:750}
+#hd p{max-width:520px;margin:16px auto 22px;color:var(--dim);font-size:clamp(15px,1.6vw,19px)}
+#hd .btn{margin:4px}
+.screen{container-type:inline-size;width:min(940px,92vw);aspect-ratio:16/10;border-radius:18px;position:relative;overflow:hidden;font-size:1.45cqw;
+ background:radial-gradient(70% 90% at 20% 110%,#7c2d12aa,#0000),radial-gradient(60% 80% at 90% 0,#1e3a8a99,#0000),linear-gradient(160deg,#16161c,#0b0b0f);
+ box-shadow:0 60px 120px #000c,0 0 0 1px #ffffff14;will-change:transform;transform-origin:50% 100%}
+.notch{position:absolute;left:50%;top:0;translate:-50% 0;background:#000;overflow:hidden;box-shadow:0 0 0 1px #ffffff1c}
+.cl{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 1.4em;font-size:.9em;font-weight:600}
+.op{position:absolute;inset:0;padding:1.6em 1.4em;opacity:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:.8em}
+.op>div,.tile{background:#ffffff12;border-radius:1em;padding:.8em;overflow:hidden}
+.op small,.mk small{display:block;color:#ffffff80;font-size:.72em;margin-bottom:.3em}
+.op strong{font-size:1.7em;letter-spacing:-.02em}
+.bars{display:flex;gap:.3em;align-items:end;height:2.4em;margin-top:.5em}
+.bars i{flex:1;background:var(--a);border-radius:2px;opacity:.85}
+
+/* tour */
+.tour{height:520vh;position:relative}
+.tour .sticky{flex-direction:row;gap:5vw;padding:0 6vw;perspective:1600px}
+.tl{max-width:400px}
+.tl h2{margin-bottom:26px}
+.ti{display:block;width:100%;text-align:left;background:none;border:0;border-left:2px solid var(--ln);color:var(--dim);padding:10px 0 10px 18px;font:inherit;cursor:pointer;transition:.25s}
+.ti b{display:block;font-size:18px;color:inherit}
+.ti span{display:none;font-size:14px;margin-top:3px;max-width:340px}
+.ti.on{border-color:var(--a);color:var(--tx)}
+.ti.on span{display:block}
+.dev{container-type:inline-size;width:min(560px,44vw);aspect-ratio:4/3;position:relative;background:#000;border-radius:0 0 34px 34px;box-shadow:0 50px 100px #000d,0 0 0 1px #ffffff1c,0 0 80px #ff8a3d22;font-size:2.6cqw;will-change:transform}
+.scr{position:absolute;inset:0;padding:1.4em;opacity:0;transform:translateZ(0) scale(.97);transition:.4s;pointer-events:none}
+.scr.on{opacity:1;transform:none}
+.mk{height:100%;display:flex;flex-direction:column;gap:.7em}
+.row{background:#ffffff12;border-radius:.7em;padding:.6em .8em;display:flex;justify-content:space-between;font-size:.9em}
+.row i{font-style:normal;color:#ffffff70}
+.ring{margin:auto;width:46%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:2.2em;font-weight:700;background:conic-gradient(var(--a) 0 68%,#ffffff18 0)}
+.ring span{width:84%;aspect-ratio:1;border-radius:50%;background:#000;display:grid;place-items:center}
+.art{display:flex;gap:1em;align-items:center;margin:auto 0}
+.art div{width:7em;height:7em;border-radius:1em;background:linear-gradient(135deg,#ff8a3d,#7c2d12 60%,#1e3a8a)}
+.pb{height:.5em;border-radius:9px;background:#ffffff20}.pb i{display:block;width:42%;height:100%;border-radius:9px;background:var(--a)}
+.sel{flex:1;position:relative;background:linear-gradient(160deg,#1c1c22,#0d0d11);border-radius:.8em}
+.sel i{position:absolute;left:18%;top:22%;width:50%;height:48%;border:2px solid #fff;box-shadow:0 0 0 999px #0009;border-radius:3px}
+.sel em{position:absolute;left:18%;top:12%;font-style:normal;font-size:.8em;background:#000;padding:2px 6px;border-radius:4px}
+.qr{display:grid;grid-template-columns:repeat(11,1fr);gap:2px;width:11em;padding:.5em;background:#fff;border-radius:.6em}
+.qr i{aspect-ratio:1;background:#000}.qr i.w{background:#fff}
+.two{display:flex;gap:1.2em;align-items:center;margin:auto 0}
+.pin{font-size:2.4em;font-weight:700;letter-spacing:.2em}
+.meter{margin-top:.3em;height:.6em;border-radius:9px;background:#ffffff18}.meter i{display:block;height:100%;border-radius:9px;background:var(--a)}
+
+/* sections */
+section.s{padding:16vh 6vw;max-width:1200px;margin:0 auto}
+.lead{color:var(--dim);max-width:560px;font-size:18px;margin:16px 0 0}
+.edge{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;align-items:flex-start}
+.demo{--c:#3b82f6;width:230px;height:54px;border:2px solid transparent;border-top:0;border-radius:0 0 28px 28px;background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--g),#0000 0 72%,var(--c)) border-box;animation:spin 3.2s linear infinite;display:grid;place-items:center;font-weight:600;font-size:14px}
+.demo.t{background:linear-gradient(#000,#000) padding-box,conic-gradient(from var(--g),#0000 0 18%,var(--c) 30%,#0000 42% 68%,var(--c) 80%,#0000 92%) border-box}
+.demo.b{background:#000;border-color:var(--c);animation:br 3s ease-in-out infinite}
+@keyframes spin{to{--g:360deg}}
+@keyframes br{50%{box-shadow:0 0 22px var(--c);border-color:#ffffff40}}
+.cap{color:var(--dim);font-size:13px;margin-top:10px;text-align:center}
+.sw{display:flex;gap:10px;margin-top:30px}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid #ffffff30;cursor:pointer}
+.eyes{display:flex;gap:14px;background:#000;padding:14px 26px;border-radius:0 0 26px 26px;width:max-content;margin-top:46px;box-shadow:0 0 0 1px #ffffff1c}
+.eye{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.pu{width:15px;height:15px;border-radius:50%;background:#000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:44px;perspective:900px}
+.tile{background:var(--pan);border:1px solid var(--ln);padding:20px;transition:transform .15s,border-color .2s;transform-style:preserve-3d}
+.tile:hover{border-color:#ff8a3d66}
+.tile b{display:block;font-size:17px}
+.tile span{color:var(--dim);font-size:14px}
+.priv{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;margin-top:40px}
+.priv h3{margin:0 0 6px;font-size:19px}.priv p{margin:0;color:var(--dim)}
+.cta{text-align:center;padding:18vh 6vw}
+.cta h2{margin-bottom:22px}
+footer{border-top:1px solid var(--ln);padding:30px 6vw;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:820px){
+ nav div a:not(:last-child){display:none}
+ .tour .sticky{flex-direction:column;justify-content:center;gap:3vh}
+ .dev{width:88vw}.tl{max-width:none}.tl h2{font-size:28px;margin-bottom:10px}
+ .ti{padding:6px 0 6px 14px}.ti b{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.demo{animation:none}.scr{transition:none}html{scroll-behavior:auto}}
+</style></head>
+<body>
+<nav><b>Tilak</b><div><a href="#tour">Tools</a><a href="#edge">Look</a><a href="#privacy">Privacy</a><a href="https://github.com/YOUR-USERNAME/tilak">GitHub</a></div></nav>
+
+<header class="hero"><div class="sticky">
+ <div id="hd">
+  <h1>The notch your Windows desktop never had</h1>
+  <p>Tilak sits at the top of your screen and opens into 18 tools. Scroll to open it.</p>
+  <a class="btn" href="https://github.com/YOUR-USERNAME/tilak/releases/latest">Download for Windows</a>
+  <a class="btn o" href="https://github.com/YOUR-USERNAME/tilak">View source</a>
+ </div>
+ <div class="screen" id="screen">
+  <div class="notch" id="notch">
+   <div class="cl"><span id="clk">9:41</span><span>82%</span></div>
+   <div class="op">
+    <div><small>Screen time</small><strong>4h 24m</strong><div class="bars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:50%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:100%"></i></div></div>
+    <div><small>System</small><strong>23% CPU</strong><div class="meter"><i style="width:23%"></i></div><div class="meter"><i style="width:58%"></i></div></div>
+    <div><small>Weather</small><strong>18°C</strong><small>Sunny</small></div>
+    <div><small>Focus</small><strong>18:35</strong><small>Focusing</small></div>
+    <div><small>Clipboard</small><div class="row">Studio hours<i>2m</i></div><div class="row" style="margin-top:.3em">claude.ai<i>36m</i></div></div>
+    <div><small>Notes</small><strong style="font-size:1.1em">Launch checklist</strong><small>2 of 5 done</small></div>
+   </div>
+  </div>
+ </div>
+</div></header>
+
+<main>
+<div class="tour" id="tour"><div class="sticky">
+ <div class="tl"><h2>Open it, use it, close it</h2><div style="height:22px"></div>
+  <button class="ti on"><b>Clipboard</b><span>Everything you copied, searchable. Copies from password managers are skipped.</span></button>
+  <button class="ti"><b>Timers</b><span>Pomodoro, countdown, stopwatch and water reminders that keep running when the notch is closed.</span></button>
+  <button class="ti"><b>Music</b><span>Controls for whatever is playing: Spotify, VLC or Media Player. Seek, skip and album art.</span></button>
+  <button class="ti"><b>Screenshot</b><span>Drag to select an area, grab one window, or capture every display. Saved and copied.</span></button>
+  <button class="ti"><b>Tilak Drop</b><span>Scan a QR code, enter the PIN, and send files between phone and PC over your own Wi-Fi.</span></button>
+  <button class="ti"><b>System</b><span>Live CPU, memory, disk and battery straight from Windows, measured only while you look.</span></button>
+ </div>
+ <div class="dev" id="dev">
+  <div class="scr on"><div class="mk"><small>Clipboard</small><div class="row">https://claude.ai<i>36m</i></div><div class="row">Studio hours: Mon to Fri<i>1h</i></div><div class="row">Linen tote, natural<i>2h</i></div><div class="row">Invoice 2048.png<i>3h</i></div><div class="row">Call back before five<i>5h</i></div></div></div>
+  <div class="scr"><div class="mk"><small>Timers</small><div class="ring"><span>25:00</span></div><small style="text-align:center">Focus 1 of 4</small></div></div>
+  <div class="scr"><div class="mk"><small>Now playing</small><div class="art"><div></div><span><b style="font-size:1.3em">Night Drive</b><br><small>Spotify</small></span></div><div class="pb"><i></i></div></div></div>
+  <div class="scr"><div class="mk"><small>Screenshot</small><div class="sel"><em>640 × 360</em><i></i></div></div></div>
+  <div class="scr"><div class="mk"><small>Tilak Drop</small><div class="two"><div class="qr" id="qr"></div><div><small>PIN</small><div class="pin">482913</div><small>Phone connected</small></div></div></div></div>
+  <div class="scr"><div class="mk"><small>System</small><div class="row">CPU<i>23%</i></div><div class="meter"><i style="width:23%"></i></div><div class="row">Memory<i>58%</i></div><div class="meter"><i style="width:58%"></i></div><div class="row">Battery<i>82%</i></div><div class="meter"><i style="width:82%"></i></div></div></div>
+ </div>
+</div></div>
+
+<section class="s" id="edge">
+ <h2>Make the edge yours</h2>
+ <p class="lead">Light runs along the outline of the notch. Pick an effect, a color and a speed. Or let two eyes follow your cursor.</p>
+ <div class="edge">
+  <div><div class="demo" id="d1">9:41</div><div class="cap">Comet</div></div>
+  <div><div class="demo t" id="d2">9:41</div><div class="cap">Twin comets</div></div>
+  <div><div class="demo b" id="d3">9:41</div><div class="cap">Breathe</div></div>
+ </div>
+ <div class="sw" id="sw" role="group" aria-label="Edge light color"></div>
+ <div class="eyes" aria-label="Animated eyes follow the cursor"><div class="eye"><div class="pu"></div></div><div class="eye"><div class="pu"></div></div></div>
+</section>
+
+<section class="s">
+ <h2>Eighteen tools, one dock</h2>
+ <p class="lead">Reorder them, hide the ones you do not need, or add your own widgets.</p>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section class="s" id="privacy">
+ <h2>Stays on your PC</h2>
+ <div class="priv">
+  <div><h3>No accounts, no tracking</h3><p>Your notes, clipboard and settings live in a local database. Delete any of it from Settings.</p></div>
+  <div><h3>Phone transfer is private</h3><p>HTTPS on your own Wi-Fi, a PIN, a lockout after five wrong tries, and it is off until you turn it on.</p></div>
+  <div><h3>Open source</h3><p>Read every line on GitHub. MIT licensed.</p></div>
+ </div>
+</section>
+
+<div class="cta"><h2>Put a notch on your desktop</h2>
+ <a class="btn" href="https://github.com/YOUR-USERNAME/tilak/releases/latest">Download for Windows</a>
+ <p class="lead" style="margin:18px auto 0">Windows 10 and 11. Free. Windows may warn about an unsigned installer: choose More info, then Run anyway.</p></div>
+</main>
+<footer><span>Tilak, MIT license</span><a href="https://github.com/YOUR-USERNAME/tilak">github.com/YOUR-USERNAME/tilak</a></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lr=(a,b,t)=>a+(b-a)*t;
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const scr=$('#screen'),nt=$('#notch'),hd=$('#hd'),cs=$('.cl'),op=$('.op');
+const tour=$('#tour'),dev=$('#dev'),items=$$('.ti'),panes=$$('.scr');
+let cur=0,tick=false;
+
+function frame(){
+ tick=false;
+ const H=innerHeight,p=RM?1:cl(scrollY/(H*1.1)),e=p*p*(3-2*p);
+ scr.style.transform=`rotateX(${lr(62,6,e)}deg) rotateZ(${lr(-20,0,e)}deg) scale(${lr(.78,1,e)})`;
+ const W=scr.clientWidth,h=scr.clientHeight;
+ nt.style.width=lr(.17,.66,e)*W+'px';nt.style.height=lr(.05,.62,e)*h+'px';
+ const r=lr(14,28,e);nt.style.borderRadius=`0 0 ${r}px ${r}px`;
+ cs.style.opacity=1-cl(e*3);op.style.opacity=cl((e-.5)*3);
+ hd.style.opacity=1-cl(e*2.2);hd.style.transform=`translateY(${-e*40}px)`;
+ const b=tour.getBoundingClientRect(),t=cl(-b.top/(b.height-H));
+ dev.style.transform=`rotateX(6deg) rotateY(${RM?0:lr(-18,18,t)}deg)`;
+ const i=Math.min(5,Math.floor(t*6));
+ if(i!==cur){items[cur].classList.remove('on');panes[cur].classList.remove('on');cur=i;items[i].classList.add('on');panes[i].classList.add('on')}
+}
+const req=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+
+items.forEach((el,i)=>el.onclick=()=>{
+ const b=tour.getBoundingClientRect();
+ scrollTo({top:scrollY+b.top+(i+.5)/6*(b.height-innerHeight)});
+});
+
+// clock in the notch
+const clk=$('#clk'),tm=()=>clk.textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});tm();setInterval(tm,15000);
+
+// fake QR: decorative only
+$('#qr').innerHTML=Array.from({length:121},(_,n)=>{
+ const x=n%11,y=(n/11)|0,f=(x<3&&y<3)||(x>7&&y<3)||(x<3&&y>7);
+ return `<i class="${f||(x*7+y*13+x*y)%3===0?'':'w'}"></i>`}).join('');
+
+// edge light colors
+const cols=['#ffffff','#3b82f6','#22c55e','#f5b301','#a855f7','#ff8a3d','#6366f1'];
+$('#sw').innerHTML=cols.map(c=>`<button style="background:${c}" aria-label="${c}" data-c="${c}"></button>`).join('');
+$('#sw').onclick=e=>{const c=e.target.dataset.c;if(c)$$('.demo').forEach(d=>d.style.setProperty('--c',c))};
+
+// eyes follow the cursor
+const pu=$$('.pu');
+addEventListener('pointermove',e=>{
+ if(RM)return;
+ pu.forEach(p=>{const b=p.parentNode.getBoundingClientRect(),x=e.clientX-(b.left+b.width/2),y=e.clientY-(b.top+b.height/2),d=Math.hypot(x,y)||1,k=Math.min(8,d/20);
+  p.style.transform=`translate(${x/d*k}px,${y/d*k}px)`});
+});
+
+// tool cards with 3D tilt
+const tools=[['Clipboard','Everything you copied, searchable'],['Notes','Rich text that saves as you type'],['Timers','Pomodoro, countdown, stopwatch, water'],['Reminders','Alerts on the notch or Windows'],['Calendar','Month view and your own events'],['Clock','Local time plus world clocks'],['Weather','Now, hourly and five days'],['Music','Play, skip, seek, album art'],['Screen Time','Where your day went, app by app'],['System','CPU, memory, disk, battery'],['Quick Settings','Volume, brightness, dark mode'],['Calculator','Keyboard friendly, with history'],['Screenshot','Area, window or full screen'],['App Launcher','Search and open any app'],['File Shelf','Park files, copy them anywhere'],['Tilak Drop','Phone to PC over your Wi-Fi'],['Notifications','A history of Tilak alerts'],['Widgets','Counters, countdowns and links']];
+const g=$('#grid');
+g.innerHTML=tools.map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+if(!RM)g.addEventListener('pointermove',e=>{
+ const t=e.target.closest('.tile');if(!t)return;
+ const b=t.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+ t.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(8px)`;
+});
+g.addEventListener('pointerout',e=>{const t=e.target.closest('.tile');if(t)t.style.transform=''});
+</script>
+</body></html>
