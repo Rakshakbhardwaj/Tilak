@@ -32,6 +32,9 @@ import { useCalendarAlerts } from "../tools/calendar/useCalendarAlerts";
 import { usePhoneEvents } from "../tools/phone/usePhoneEvents";
 import { useNotifLoad } from "../tools/notifications/notifStore";
 import { check } from "@tauri-apps/plugin-updater";
+import MusicPill from "../tools/music/MusicPill";
+import MusicCard from "../tools/music/MusicCard";
+import { useMusic } from "../tools/music/musicStore";
 
 const SPRING = { type: "spring", stiffness: 320, damping: 28 } as const;
 const ZOOM = 1.25;
@@ -101,6 +104,21 @@ export default function Notch() {
   const hideTimer = useRef<number | null>(null);
   const [hovered, setHovered] = useState(false);
   const [maxApp, setMaxApp] = useState(false);
+
+const media = useMusic((m) => m.media);
+const [musicOpen, setMusicOpen] = useState(false);
+const musicTimer = useRef<number | null>(null);
+const openMusic = () => {
+  if (musicTimer.current) window.clearTimeout(musicTimer.current);
+  setMusicOpen(true);
+};
+const closeMusic = () => {
+  if (musicTimer.current) window.clearTimeout(musicTimer.current);
+  musicTimer.current = window.setTimeout(() => setMusicOpen(false), 350);
+};
+useEffect(() => {
+  if (!media) setMusicOpen(false);
+}, [media]);
 
   /* ---- Windows integrations ---- */
   useEffect(() => {
@@ -216,7 +234,7 @@ export default function Notch() {
   let rest: Rest = "normal";
   if (s.visibility === "minimal") rest = hovered ? "normal" : "arrow";
   else if (s.visibility === "smart" && maxApp) rest = s.smartStyle === "island" ? "island" : "mini";
-
+  if (rest === "normal" && s.position === "floating") rest = "island";
   const sh = SHAPES[s.shape];
   const k = s.size / 100;
   const bannerOn = !!banner && !expanded && rest === "normal";
@@ -229,21 +247,22 @@ export default function Notch() {
   const base = bannerOn ? { w: 340, h: 38, r: 18 } : eyesOn ? EYE_BOX : sh;
 
   const dims = {
-    normal: { w: base.w * k, h: base.h * k, r: base.r * k, top: 0 },
+    normal: { w: base.w * k * (s.notchWidth / 100), h: base.h * k, r: base.r * k, top: 0 },
     arrow: { w: 46 * k, h: 14 * k, r: 7 * k, top: 0 },
     mini: { w: 90 * k, h: 16 * k, r: 8 * k, top: 0 },
     island: { w: 130 * k, h: 26 * k, r: 13 * k, top: 8 },
   }[rest];
 
-  const width = expanded ? W_OPEN : dims.w;
-  const height = expanded ? H_OPEN : dims.h;
-  const radius = expanded ? 36 : dims.r;
+  const musicMode = musicOpen && !expanded && rest === "normal";
+  const showPill = !!media && s.liveMusic && rest === "normal" && !expanded && !musicOpen;
+  const width = expanded ? W_OPEN : musicMode ? 400 : dims.w;
+  const height = expanded ? H_OPEN : musicMode ? 128 : dims.h;
+  const radius = expanded ? 36 : musicMode ? 24 : dims.r;
   const top = expanded ? 0 : dims.top;
   const isIsland = !expanded && rest === "island";
   const earSize = expanded ? 16 : Math.max(6, Math.min(10, dims.h * 0.6));
   /* ---- Window size follows the notch (so empty space never blocks clicks) ---- */
-  const winW = Math.ceil((expanded ? W_OPEN : width) + 44);
-  const winH = Math.ceil((expanded ? H_OPEN : height + top) + 36);
+  const winW = Math.ceil((expanded ? W_OPEN : width) + 44 + (showPill ? 104 : 0));  const winH = Math.ceil((expanded ? H_OPEN : height + top) + 36);
   const curSize = useRef({ w: 0, h: 0 });
   const resizeTimer = useRef<number | null>(null);
 
@@ -268,7 +287,9 @@ export default function Notch() {
   const current = TOOLS.find((t) => t.id === activeTool)!;
 
   /* ---- What the closed notch shows ---- */
-  const closedContent = bannerOn ? (
+  const closedContent = musicMode ? (
+    <MusicCard />
+  ) : bannerOn ? (
     <BannerView key={banner!.id} b={banner!} />
   ) : event ? (
     <span className="truncate px-3 text-[11px] font-medium">{event}</span>
@@ -293,6 +314,7 @@ export default function Notch() {
       </span>
     </div>
   );
+  
   const theme = THEMES[s.theme];
   const panelBg = expanded ? theme.panel : `rgba(0,0,0,${s.closedOpacity / 100})`;
   const inkFilter = expanded && theme.light ? "invert(1) hue-rotate(180deg)" : undefined;
@@ -303,32 +325,39 @@ export default function Notch() {
     medium: "0 8px 18px rgba(0,0,0,.5)",
     deep: "0 12px 24px rgba(0,0,0,.65)",
   };
+  const hex2 = (a: number) => Math.round(a * 255).toString(16).padStart(2, "0");
+  const glow =
+    s.glowStrength > 0
+      ? `0 0 ${6 + s.glowSpread * 0.5}px ${s.glowSpread * 0.04}px ${s.edgeColor}${hex2((s.glowStrength / 100) * 0.75)}`
+      : "";
   const boxShadow =
-    [
-      s.outline ? `inset 0 0 0 ${s.outlineWidth}px ${outlineColor}` : "",
-      expanded ? SHADOWS[s.shadow] : "",
-    ]
+    [s.outline ? `inset 0 0 0 ${s.outlineWidth}px ${outlineColor}` : "", glow, expanded ? SHADOWS[s.shadow] : ""]
       .filter(Boolean)
       .join(", ") || "none";
   const SOFT = { none: 0, low: 2, medium: 4, high: 7 };
   const soft = s.reducedEffects ? 0 : SOFT[s.softEdge];
   const View = TOOL_VIEWS[activeTool];
   return (
-    <div className="flex justify-center" style={{ ["--accent" as string]: theme.accent }}>
+    <div className="relative flex justify-center" style={{ ["--accent" as string]: theme.accent }}>
       <motion.div
         className="relative"
         style={{ filter: soft ? `drop-shadow(0 0 ${soft}px rgba(0,0,0,.9))` : undefined }}
         onMouseEnter={() => {
           setHovered(true);
           clearHide();
+          if (musicOpen) {
+            openMusic();
+            return;
+          }
           if (s.openOn === "hover" && s.visibility !== "minimal") setExpanded(true);
         }}
         onMouseLeave={() => {
           setHovered(false);
           scheduleHide();
+          closeMusic();
         }}
         onClick={() => {
-          if (!expanded) {
+          if (!expanded && !musicOpen) {
             if (showRunning) setActiveTool("timer");
             setExpanded(true);
           }
@@ -450,6 +479,9 @@ export default function Notch() {
 
         {!expanded && <EdgeLight radius={radius} island={isIsland} />}
       </motion.div>
+      {showPill && (
+          <MusicPill left={`calc(50% + ${dims.w / 2 + 8}px)`} onEnter={openMusic} onLeave={closeMusic} />
+      )}
     </div>
   );
 }

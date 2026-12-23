@@ -7,6 +7,8 @@ mod shots;
 mod media;
 mod phone;
 mod toast;
+mod radios;
+mod wallpaper;
 
 use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
 use tauri::{
@@ -363,7 +365,10 @@ pub fn run() {
             phone::phone_list,
             phone::phone_open_dir,
             toast::toast,
-            shelf::open_data_dir
+            shelf::open_data_dir,
+            radios::radio_get,
+            radios::radio_set,
+            wallpaper::wallpaper_image
         ])
         .setup(|app| {
             let win = app.get_webview_window("notch").unwrap();

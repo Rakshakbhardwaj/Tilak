@@ -69,6 +69,12 @@ export type Settings = {
   weekStart: "mon" | "sun";
   showHolidays: boolean;
   onboarded: boolean;
+  dnd: boolean;
+  position: "top" | "floating";
+  notchWidth: number;
+  historyAlign: "left" | "right";
+  glowStrength: number;
+  glowSpread: number;
 };
 
 export const DEFAULTS: Settings = {
@@ -121,6 +127,12 @@ export const DEFAULTS: Settings = {
   weekStart: "mon",
   showHolidays: true,
   onboarded: false,
+  dnd: false,
+  position: "top",
+  notchWidth: 100,
+  historyAlign: "left",
+  glowStrength: 30,
+  glowSpread: 30,
 };
 
 type Store = Settings & {

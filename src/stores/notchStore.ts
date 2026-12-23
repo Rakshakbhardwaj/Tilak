@@ -56,13 +56,14 @@ setExpanded: (v) => set(v ? { expanded: true } : { expanded: false, editMode: fa
   togglePinned: () => set((s) => ({ pinned: !s.pinned })),
   toggleSettings: () => set((s) => ({ settingsOpen: !s.settingsOpen })),
   showEvent: (text) => {
+    logNotification(text);
+    if (useSettings.getState().dnd) return;
     set({ event: text });
     window.clearTimeout(eventTimer);
     eventTimer = window.setTimeout(
       () => set({ event: null }),
       useSettings.getState().eventDuration * 1000
     );
-    logNotification(text);
   },
   showBanner: (b) => {
     window.clearTimeout(bannerTimer);

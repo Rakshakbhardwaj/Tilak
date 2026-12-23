@@ -42,3 +42,6 @@ html, body, #root {
 html, body, #root { -webkit-user-select: none; user-select: none; }
 input, textarea, [contenteditable="true"], .rt, pre { -webkit-user-select: text; user-select: text; }
 img { -webkit-user-drag: none; }
+
+.fillrange{-webkit-appearance:none;appearance:none;height:8px;border-radius:9px;outline:none;cursor:pointer}
+.fillrange::-webkit-slider-thumb{-webkit-appearance:none;width:0;height:0}

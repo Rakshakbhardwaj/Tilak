@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Search, Settings as Gear, PanelTop, Contrast, LayoutGrid, Activity } from "lucide-react";
+import { Search, Settings as Gear, PanelTop, Contrast, LayoutGrid, Activity , SlidersHorizontal} from "lucide-react";
 import GeneralPage from "./GeneralPage";
+import CustomizationPage from "./CustomizationPage";
 import NotchPage from "./NotchPage";
 import AppearancePage from "./AppearancePage";
 import ModulesPage from "./ModulesPage";
@@ -13,6 +14,7 @@ import { useSettings } from "../stores/settingsStore";
 
 const PAGES = [
   { id: "general", label: "General", Icon: Gear, color: "bg-neutral-600" },
+  { id: "customization", label: "Customization", Icon: SlidersHorizontal, color: "bg-fuchsia-600" },
   { id: "notch", label: "Notch", Icon: PanelTop, color: "bg-neutral-700" },
   { id: "appearance", label: "Appearance", Icon: Contrast, color: "bg-indigo-500" },
   { id: "modules", label: "Modules", Icon: LayoutGrid, color: "bg-blue-500" },
@@ -24,7 +26,7 @@ const PAGES = [
 type PageId = (typeof PAGES)[number]["id"];
 
 export default function SettingsApp() {
-  const [page, setPage] = useState<PageId>("general");
+  const [page, setPage] = useState<PageId>("customization");
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
   const onboarded = useSettings((s) => s.onboarded);
@@ -80,6 +82,7 @@ export default function SettingsApp() {
       {/* Content */}
       <main className="flex-1 overflow-y-auto p-8">
         {page === "general" && <GeneralPage />}
+        {page === "customization" && <CustomizationPage />}
         {page === "notch" && <NotchPage />}
         {page === "appearance" && <AppearancePage />}
         {page === "modules" && <ModulesPage />}
