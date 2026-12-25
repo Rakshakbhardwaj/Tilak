@@ -339,7 +339,8 @@ useEffect(() => {
   const SOFT = { none: 0, low: 2, medium: 4, high: 7 };
   const soft = s.reducedEffects ? 0 : SOFT[s.softEdge];
   const View = TOOL_VIEWS[activeTool];
-  return (
+  const bodyDir = { bottom: "flex-col", top: "flex-col-reverse", right: "flex-row", left: "flex-row-reverse" }[s.dockPos];
+  return (  
     <div className="relative flex justify-center" style={{ ["--accent" as string]: theme.accent }}>
       <motion.div
         className="relative"
@@ -459,9 +460,10 @@ useEffect(() => {
                   </div>
                 </div>
 
-                <div className="mt-1.5 flex-1 overflow-hidden">
-                  <ErrorBoundary key={activeTool}>
-                    {activeTool === "home" ? (
+                <div className={`mt-1.5 flex min-h-0 flex-1 gap-1.5 ${bodyDir}`}>
+                  <div className="min-h-0 min-w-0 flex-1 overflow-hidden">
+                    <ErrorBoundary key={activeTool}>
+                     {activeTool === "home" ? (
                       <HomeDashboard />
                     ) : View ? (
                       <View />
@@ -470,10 +472,10 @@ useEffect(() => {
                         {current.label} arrives in Phase {current.phase}
                       </div>
                     )}
-                  </ErrorBoundary>
-                </div>
-
-                <DockBar />
+                    </ErrorBoundary>
+                  </div>
+                  <DockBar />
+                </div> 
               </motion.div>
             )}
           </AnimatePresence>

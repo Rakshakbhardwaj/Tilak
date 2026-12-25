@@ -3,7 +3,28 @@ import { GripVertical } from "lucide-react";
 import { useSettings } from "../stores/settingsStore";
 import { TOOLS, GROUPS, DEFAULT_DOCK, dockTools, type Tool } from "../notch/tools";
 import { HOME_WIDGETS, MAX_HOME_WIDGETS, DEFAULT_HOME } from "../lib/widgets";
-import { Page, Section, Toggle, Btn } from "./ui";
+import { Page, Section, Row, Toggle, Btn } from "./ui";
+
+const DOCK_POS = [
+  { id: "top", label: "Top" },
+  { id: "bottom", label: "Bottom" },
+  { id: "left", label: "Left" },
+  { id: "right", label: "Right" },
+] as const;
+
+function DockThumb({ id }: { id: string }) {
+  const bar: Record<string, string> = {
+    top: "left-1 right-1 top-1 h-1.5",
+    bottom: "bottom-1 left-1 right-1 h-1.5",
+    left: "bottom-1 left-1 top-1 w-1.5",
+    right: "bottom-1 right-1 top-1 w-1.5",
+  };
+  return (
+    <div className="relative h-12 w-full rounded-md border border-white/15 bg-white/[0.04]">
+      <i className={`absolute rounded-full bg-white ${bar[id]}`} />
+    </div>
+  );
+}
 
 function DockRow({
   tool, index, onMove,
@@ -55,6 +76,26 @@ export default function ModulesPage() {
 
   return (
     <Page title="Modules" subtitle="Choose what lives in your notch. Drag to reorder.">
+      <Section title="Dock position">
+        <div className="grid grid-cols-4 gap-3">
+          {DOCK_POS.map((p) => (
+            <button
+              key={p.id}
+              onClick={() => s.set("dockPos", p.id)}
+              className={`rounded-xl border p-2 text-center text-[11px] transition ${
+                s.dockPos === p.id ? "border-white/70 bg-white/10" : "border-white/10 hover:bg-white/5"
+              }`}
+            >
+              <DockThumb id={p.id} />
+              <div className="mt-1.5">{p.label}</div>
+            </button>
+          ))}
+        </div>
+        <Row title="Open tools on hover" desc="Point at a dock icon to open it, no click needed">
+          <Toggle on={s.dockHover} onChange={(v) => s.set("dockHover", v)} />
+        </Row>
+      </Section>
+
       <Section title="Dock">
         <Reorder.Group
           axis="y"

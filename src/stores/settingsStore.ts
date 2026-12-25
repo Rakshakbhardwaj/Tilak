@@ -48,6 +48,8 @@ export type Settings = {
   reducedEffects: boolean;
   // modules
   dock: ToolId[];
+  dockPos: "top" | "bottom" | "left" | "right";
+  dockHover: boolean;
   homeWidgets: WidgetId[];
   // live activities
   liveMusic: boolean;
@@ -133,6 +135,8 @@ export const DEFAULTS: Settings = {
   historyAlign: "left",
   glowStrength: 30,
   glowSpread: 30,
+  dockPos: "bottom",
+  dockHover: true,
 };
 
 type Store = Settings & {
