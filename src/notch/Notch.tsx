@@ -238,19 +238,22 @@ useEffect(() => {
   const sh = SHAPES[s.shape];
   const k = s.size / 100;
   const bannerOn = !!banner && !expanded && rest === "normal";
-  const eyesOn = s.eyes && !event && !showRunning && !bannerOn && rest === "normal";
-  const EYE_BOX = {
-    compact: { w: 100, h: 36, r: 16 },
-    standard: { w: 120, h: 40, r: 18 },
-    wide: { w: 140, h: 44, r: 20 },
-  }[s.shape];
+  const photoEyes = s.eyes && (s.eyeStyle === "sasuke" || s.eyeStyle === "gojo");
+  const eyeIdle = s.eyes && !event && !showRunning && !bannerOn;
+  const eyesOn = eyeIdle && rest === "normal";
+  const islandEyes = eyeIdle && photoEyes && rest === "island";
+  const EYE_BOX = photoEyes
+    ? { compact: { w: 150, h: 47, r: 16 }, standard: { w: 170, h: 53, r: 18 }, wide: { w: 190, h: 59, r: 20 } }[s.shape]
+    : { compact: { w: 100, h: 36, r: 16 }, standard: { w: 120, h: 40, r: 18 }, wide: { w: 140, h: 44, r: 20 } }[s.shape];
   const base = bannerOn ? { w: 340, h: 38, r: 18 } : eyesOn ? EYE_BOX : sh;
 
   const dims = {
     normal: { w: base.w * k * (s.notchWidth / 100), h: base.h * k, r: base.r * k, top: 0 },
     arrow: { w: 46 * k, h: 14 * k, r: 7 * k, top: 0 },
     mini: { w: 90 * k, h: 16 * k, r: 8 * k, top: 0 },
-    island: { w: 130 * k, h: 26 * k, r: 13 * k, top: 8 },
+    island: islandEyes
+      ? { w: 150 * k, h: 53 * k, r: 26 * k, top: 8 }
+      : { w: 150 * k, h: 26 * k, r: 13 * k, top: 8 },
   }[rest];
 
   const musicMode = musicOpen && !expanded && rest === "normal";
@@ -300,8 +303,7 @@ useEffect(() => {
   ) : showRunning && rest === "normal" ? (
     <RunningTimer />
   ) : s.eyes ? (
-    <Eyes />
-  ) : (
+  <Eyes island={rest === "island"} />  ) : (
     <div
       className={`flex w-full items-center text-[12px] font-medium ${
         s.layout === "corners" ? "justify-between px-4" : "justify-center gap-3"
