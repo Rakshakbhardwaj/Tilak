@@ -43,4 +43,4 @@ export default function AboutPage({ onReplay }: { onReplay: () => void }) {
       </Section>
     </Page>
   );
-}
+} 
