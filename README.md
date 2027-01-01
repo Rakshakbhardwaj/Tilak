@@ -17,7 +17,7 @@ Built with Rust, Tauri 2, React and SQLite. Private by design: no accounts, no a
 [**Website**](https://rakshakbhardwaj.github.io/Tilak/)
 
 <!-- Add a screenshot or GIF here: docs/hero.png -->
-<video src="https://github.com/user-attachments/assets/a16a80c2-e548-4db2-9472-a00cf65a62fc" controls width="760"></video>   
+<video src="https://github.com/Rakshakbhardwaj/Tilak/issues/1#issue-7433405852" controls width="760"></video>   
 </div>
 
 ## What it is
