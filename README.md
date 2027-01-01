@@ -17,7 +17,9 @@ Built with Rust, Tauri 2, React and SQLite. Private by design: no accounts, no a
 [**Website**](https://rakshakbhardwaj.github.io/Tilak/)
 
 <!-- Add a screenshot or GIF here: docs/hero.png -->
-<video src="docs/hero.mp4" controls width="760"></video>   
+<a href="https://www.youtube.com/watch?v=VIDEO_ID">
+  <img src="docs/hero.png" alt="Tilak demo" width="760">
+</a>   
 </div>
 
 ## What it is
@@ -136,4 +138,4 @@ Everything stays on your PC in a local SQLite file. The only network use is Weat
 
 ## License
 
-[MIT](LICENSE) © Your Name
+[MIT](LICENSE) © rakshabhardwaj
