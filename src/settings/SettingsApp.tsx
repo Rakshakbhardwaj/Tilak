@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Search, Settings as Gear, PanelTop, Contrast, LayoutGrid, Activity , SlidersHorizontal} from "lucide-react";
+import { Search, Settings as Gear, PanelTop, Contrast, LayoutGrid, Activity , SlidersHorizontal , Bot } from "lucide-react";
 import GeneralPage from "./GeneralPage";
 import CustomizationPage from "./CustomizationPage";
 import NotchPage from "./NotchPage";
 import AppearancePage from "./AppearancePage";
 import ModulesPage from "./ModulesPage";
 import LivePage from "./LivePage";
+import AssistantsPage from "../settings/AssistantsPage";
 import { ShieldCheck, Info } from "lucide-react";
 import PrivacyPage from "./PrivacyPage";
 import AboutPage from "./AboutPage";
@@ -19,6 +20,7 @@ const PAGES = [
   { id: "appearance", label: "Appearance", Icon: Contrast, color: "bg-indigo-500" },
   { id: "modules", label: "Modules", Icon: LayoutGrid, color: "bg-blue-500" },
   { id: "live", label: "Live Activities", Icon: Activity, color: "bg-red-500" },
+  { id: "assistants", label: "Assistants", Icon: Bot, color: "bg-cyan-600" },
   { id: "privacy", label: "Privacy", Icon: ShieldCheck, color: "bg-emerald-600" },
   { id: "about", label: "About", Icon: Info, color: "bg-neutral-600" },
 ] as const;
@@ -87,6 +89,7 @@ export default function SettingsApp() {
         {page === "appearance" && <AppearancePage />}
         {page === "modules" && <ModulesPage />}
         {page === "live" && <LivePage />}
+        {page === "assistants" && <AssistantsPage />}
         {page === "privacy" && <PrivacyPage />}
         {page === "about" && <AboutPage onReplay={() => setTour(true)} />}
       </main>

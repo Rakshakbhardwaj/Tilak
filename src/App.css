@@ -3,10 +3,12 @@
 html, body, #root {
   background: transparent;
   margin: 0;
-  overflow: hidden;
+  height: 100%;
+  min-height: 100%;
+  overflow: clip;
   font-family: "Segoe UI Variable", "Inter", sans-serif;
 }
-@keyframes comet { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -100; } }
+#root { position: relative; }keyframes comet { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -100; } }
 @keyframes twin  { from { stroke-dashoffset: 14; } to { stroke-dashoffset: -86; } }
 @keyframes breath { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
 @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }

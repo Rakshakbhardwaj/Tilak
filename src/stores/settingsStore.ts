@@ -77,6 +77,18 @@ export type Settings = {
   historyAlign: "left" | "right";
   glowStrength: number;
   glowSpread: number;
+  tilakEnabled: boolean;
+  ultronEnabled: boolean;
+  tilakModel: string;
+  ultronModel: string;
+  aiUserName: string;
+  aiSize: "compact" | "standard" | "large";
+  aiAlign: "center" | "left" | "right";
+  aiControl: boolean;
+  aiSpeak: boolean;
+  tilakVoice: string;
+  ultronVoice: string;
+  aiRate: number;
 };
 
 export const DEFAULTS: Settings = {
@@ -137,6 +149,19 @@ export const DEFAULTS: Settings = {
   glowSpread: 30,
   dockPos: "bottom",
   dockHover: true,
+  tilakEnabled: true,
+  ultronEnabled: true,
+  tilakModel: "gemma4:e2b",
+  ultronModel: "qwen3.5:4b",
+  aiUserName: "Rakshak",
+  aiSize: "standard",
+  aiAlign: "center",
+  aiControl: true,
+  aiSpeak: true,
+  tilakVoice: "George",
+  ultronVoice: "David",
+  aiRate: 1,
+  
 };
 
 type Store = Settings & {

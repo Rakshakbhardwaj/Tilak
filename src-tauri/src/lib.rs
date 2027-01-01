@@ -9,6 +9,11 @@ mod phone;
 mod toast;
 mod radios;
 mod wallpaper;
+mod assistant;
+mod actions;
+mod intent;
+mod speech;
+mod voice;
 
 use std::sync::atomic::{AtomicBool, AtomicI32, Ordering};
 use tauri::{
@@ -368,7 +373,19 @@ pub fn run() {
             shelf::open_data_dir,
             radios::radio_get,
             radios::radio_set,
-            wallpaper::wallpaper_image
+            wallpaper::wallpaper_image,
+            assistant::ai_set_config,
+            assistant::ai_set_persona,
+            assistant::ai_status,
+            assistant::ai_unload_all,
+            assistant::ai_cancel,
+            assistant::ai_clear,
+            assistant::ai_ask,
+            assistant::ai_quick,
+            voice::voice_set_config,
+            voice::voice_stop,
+            voice::voice_list,
+            voice::voice_test
         ])
         .setup(|app| {
             let win = app.get_webview_window("notch").unwrap();

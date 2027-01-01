@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useSettings } from "../stores/settingsStore";
 
-export default function EdgeLight({ radius, island }: { radius: number; island: boolean }) {
-  const { edgeEffect, edgeColor, edgeSpeed } = useSettings();
+export default function EdgeLight({ radius, island, color }: { radius: number; island: boolean; color?: string }) {  const { edgeEffect, edgeColor, edgeSpeed } = useSettings();
+  const col = color ?? edgeColor;
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
 
@@ -33,10 +33,10 @@ export default function EdgeLight({ radius, island }: { radius: number; island: 
   }
 
   const speed = Math.max(1, edgeSpeed);
-  const glow = `drop-shadow(0 0 3px ${edgeColor}) drop-shadow(0 0 7px ${edgeColor})`;
+  const glow = `drop-shadow(0 0 3px ${col}) drop-shadow(0 0 7px ${edgeColor})`;
   const common = {
     fill: "none",
-    stroke: edgeColor,
+    stroke: col,
     strokeWidth: 2,
     strokeLinecap: "round" as const,
     pathLength: 100,

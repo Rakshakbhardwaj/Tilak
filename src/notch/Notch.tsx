@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
-import { Settings as SettingsIcon, Pin, ChevronDown, X } from "lucide-react";
+import { Settings as SettingsIcon, Pin, ChevronDown, X, Sparkles } from "lucide-react";
 import { useNotch } from "../stores/notchStore";
 import { useSettings } from "../stores/settingsStore";
 import { useClock, useBattery } from "../lib/hooks";
@@ -35,6 +35,8 @@ import { check } from "@tauri-apps/plugin-updater";
 import MusicPill from "../tools/music/MusicPill";
 import MusicCard from "../tools/music/MusicCard";
 import { useMusic } from "../tools/music/musicStore";
+import { useAi, useAssistantSync } from "../assistant/aiStore";
+import AssistantPanel from "../assistant/AssistantPanel";
 
 const SPRING = { type: "spring", stiffness: 320, damping: 28 } as const;
 const ZOOM = 1.25;
@@ -76,9 +78,26 @@ function BatteryIcon({ level }: { level: number }) {
 export default function Notch() {
   const {
     expanded, setExpanded, activeTool, setActiveTool, pinned, togglePinned,
-    settingsOpen, event, banner, editMode, setEditMode,holdOpen
+    settingsOpen, event, banner, editMode, setEditMode, holdOpen
   } = useNotch();
-  const s = useSettings();  
+  const s = useSettings();
+  const ai = useAi();
+  const anyAi = s.tilakEnabled || s.ultronEnabled;
+  useAssistantSync();
+  useEffect(() => {
+    const key = "Alt+Space";
+    register(key, (e) => {
+      if (e.state !== "Pressed") return;
+      const a = useAi.getState();
+      if (a.state === "speaking") {
+        // barge-in: stop talking, keep the panel open
+        invoke("voice_stop").catch(() => {});
+        a.setOpen(true);
+        return;
+      }
+  a.toggle();
+}).catch((err) => console.warn("Assistant shortcut failed:", err));
+  }, []);
   const now = useClock();
   const battery = useBattery();
   useReminderAlerts();
@@ -104,21 +123,22 @@ export default function Notch() {
   const hideTimer = useRef<number | null>(null);
   const [hovered, setHovered] = useState(false);
   const [maxApp, setMaxApp] = useState(false);
+  const [aiBox, setAiBox] = useState(0);
 
-const media = useMusic((m) => m.media);
-const [musicOpen, setMusicOpen] = useState(false);
-const musicTimer = useRef<number | null>(null);
-const openMusic = () => {
-  if (musicTimer.current) window.clearTimeout(musicTimer.current);
-  setMusicOpen(true);
-};
-const closeMusic = () => {
-  if (musicTimer.current) window.clearTimeout(musicTimer.current);
-  musicTimer.current = window.setTimeout(() => setMusicOpen(false), 350);
-};
-useEffect(() => {
-  if (!media) setMusicOpen(false);
-}, [media]);
+  const media = useMusic((m) => m.media);
+  const [musicOpen, setMusicOpen] = useState(false);
+  const musicTimer = useRef<number | null>(null);
+  const openMusic = () => {
+    if (musicTimer.current) window.clearTimeout(musicTimer.current);
+    setMusicOpen(true);
+  };
+  const closeMusic = () => {
+    if (musicTimer.current) window.clearTimeout(musicTimer.current);
+    musicTimer.current = window.setTimeout(() => setMusicOpen(false), 350);
+  };
+  useEffect(() => {
+    if (!media) setMusicOpen(false);
+  }, [media]);
 
   /* ---- Windows integrations ---- */
   useEffect(() => {
@@ -190,12 +210,12 @@ useEffect(() => {
   const scheduleHide = () => {
     clearHide();
     const st = useNotch.getState();
-  if (pinned || st.editMode || st.holdOpen) return;
+    if (pinned || st.editMode || st.holdOpen) return;
     hideTimer.current = window.setTimeout(() => setExpanded(false), s.closeDelay);
   };
   useEffect(() => clearHide, []);
   useEffect(() => {
-  if (!holdOpen && expanded && !hovered) scheduleHide();
+    if (!holdOpen && expanded && !hovered) scheduleHide();
   }, [holdOpen]);
   /* Tint outline: read the wallpaper color from Windows */
   useEffect(() => {
@@ -229,6 +249,17 @@ useEffect(() => {
     }, 15000);
     return () => clearTimeout(id);
   }, []);
+  useEffect(() => {
+  const reset = (e: Event) => {
+    if (e.target === document) {
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+  };
+  window.addEventListener("scroll", reset, true);
+  return () => window.removeEventListener("scroll", reset, true);
+}, []);
   /* ---- Which resting look to use ---- */
   type Rest = "normal" | "arrow" | "mini" | "island";
   let rest: Rest = "normal";
@@ -265,7 +296,15 @@ useEffect(() => {
   const isIsland = !expanded && rest === "island";
   const earSize = expanded ? 16 : Math.max(6, Math.min(10, dims.h * 0.6));
   /* ---- Window size follows the notch (so empty space never blocks clicks) ---- */
-  const winW = Math.ceil((expanded ? W_OPEN : width) + 44 + (showPill ? 104 : 0));  const winH = Math.ceil((expanded ? H_OPEN : height + top) + 36);
+  const aiOn = ai.open && anyAi;
+  const AI_SIZE = { compact: { w: 380, list: 110 }, standard: { w: 460, list: 170 }, large: { w: 580, list: 280 } }[s.aiSize];
+  const aiShift = s.aiAlign === "left" ? -(AI_SIZE.w / 2 - 90) : s.aiAlign === "right" ? AI_SIZE.w / 2 - 90 : 0;
+  const aiTop = height + top + 10;
+  const baseW = (expanded ? W_OPEN : width) + 44 + (showPill ? 104 : 0);
+  const winW = Math.ceil(Math.max(baseW, aiOn ? AI_SIZE.w + Math.abs(aiShift) * 2 + 44 : 0));
+  const winH = Math.ceil(
+    Math.max((expanded ? H_OPEN : height + top) + 36, aiOn ? aiTop + (aiBox || 240) + 28 : 0)
+  );
   const curSize = useRef({ w: 0, h: 0 });
   const resizeTimer = useRef<number | null>(null);
 
@@ -303,7 +342,8 @@ useEffect(() => {
   ) : showRunning && rest === "normal" ? (
     <RunningTimer />
   ) : s.eyes ? (
-  <Eyes island={rest === "island"} />  ) : (
+    <Eyes island={rest === "island"} />
+  ) : (
     <div
       className={`flex w-full items-center text-[12px] font-medium ${
         s.layout === "corners" ? "justify-between px-4" : "justify-center gap-3"
@@ -316,7 +356,7 @@ useEffect(() => {
       </span>
     </div>
   );
-  
+
   const theme = THEMES[s.theme];
   const panelBg = expanded ? theme.panel : `rgba(0,0,0,${s.closedOpacity / 100})`;
   const inkFilter = expanded && theme.light ? "invert(1) hue-rotate(180deg)" : undefined;
@@ -328,9 +368,18 @@ useEffect(() => {
     deep: "0 12px 24px rgba(0,0,0,.65)",
   };
   const hex2 = (a: number) => Math.round(a * 255).toString(16).padStart(2, "0");
+  const aiColor =
+    anyAi && (ai.open || ai.state !== "idle")
+      ? ai.persona === "ultron"
+        ? "#ef4444"
+        : ai.persona === "tilak"
+          ? "#38bdf8"
+          : null
+      : null;
+  const glowStr = aiColor ? Math.max(s.glowStrength, 45) : s.glowStrength;
   const glow =
-    s.glowStrength > 0
-      ? `0 0 ${6 + s.glowSpread * 0.5}px ${s.glowSpread * 0.04}px ${s.edgeColor}${hex2((s.glowStrength / 100) * 0.75)}`
+    glowStr > 0
+      ? `0 0 ${6 + s.glowSpread * 0.5}px ${s.glowSpread * 0.04}px ${aiColor ?? s.edgeColor}${hex2((glowStr / 100) * 0.75)}`
       : "";
   const boxShadow =
     [s.outline ? `inset 0 0 0 ${s.outlineWidth}px ${outlineColor}` : "", glow, expanded ? SHADOWS[s.shadow] : ""]
@@ -340,7 +389,7 @@ useEffect(() => {
   const soft = s.reducedEffects ? 0 : SOFT[s.softEdge];
   const View = TOOL_VIEWS[activeTool];
   const bodyDir = { bottom: "flex-col", top: "flex-col-reverse", right: "flex-row", left: "flex-row-reverse" }[s.dockPos];
-  return (  
+  return (
     <div className="relative flex justify-center" style={{ ["--accent" as string]: theme.accent }}>
       <motion.div
         className="relative"
@@ -415,6 +464,17 @@ useEffect(() => {
                     <span className="text-[11px] text-white/45">{date}</span>
                   </div>
                   <div className="flex items-center gap-2 text-[11px]">
+                    {anyAi && (
+                      <button
+                        onClick={() => useAi.getState().toggle()}
+                        title="Assistant (Alt+Space)"
+                        className={`flex h-6 w-6 items-center justify-center rounded-full transition ${
+                          ai.open ? "bg-white/20 text-white" : "text-white/60 hover:bg-white/10"
+                        }`}
+                      >
+                        <Sparkles size={13} />
+                      </button>
+                    )}
                     {editMode && (
                       <button
                         onClick={() => setEditMode(false)}
@@ -463,29 +523,30 @@ useEffect(() => {
                 <div className={`mt-1.5 flex min-h-0 flex-1 gap-1.5 ${bodyDir}`}>
                   <div className="min-h-0 min-w-0 flex-1 overflow-hidden">
                     <ErrorBoundary key={activeTool}>
-                     {activeTool === "home" ? (
-                      <HomeDashboard />
-                    ) : View ? (
-                      <View />
-                    ) : (
-                      <div className="flex h-full items-center justify-center rounded-2xl bg-white/[0.06] text-xs text-white/50">
-                        {current.label} arrives in Phase {current.phase}
-                      </div>
-                    )}
+                      {activeTool === "home" ? (
+                        <HomeDashboard />
+                      ) : View ? (
+                        <View />
+                      ) : (
+                        <div className="flex h-full items-center justify-center rounded-2xl bg-white/[0.06] text-xs text-white/50">
+                          {current.label} arrives in Phase {current.phase}
+                        </div>
+                      )}
                     </ErrorBoundary>
                   </div>
                   <DockBar />
-                </div> 
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
         </div>
 
-        {!expanded && <EdgeLight radius={radius} island={isIsland} />}
+        {!expanded && <EdgeLight radius={radius} island={isIsland} color={aiColor ?? undefined} />}
       </motion.div>
       {showPill && (
-          <MusicPill left={`calc(50% + ${dims.w / 2 + 8}px)`} onEnter={openMusic} onLeave={closeMusic} />
+        <MusicPill left={`calc(50% + ${dims.w / 2 + 8}px)`} onEnter={openMusic} onLeave={closeMusic} />
       )}
+      {aiOn && <AssistantPanel top={aiTop} width={AI_SIZE.w} listMax={AI_SIZE.list} shift={aiShift} onSize={setAiBox} />}
     </div>
   );
 }

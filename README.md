@@ -17,8 +17,7 @@ Built with Rust, Tauri 2, React and SQLite. Private by design: no accounts, no a
 [**Website**](https://rakshakbhardwaj.github.io/Tilak/)
 
 <!-- Add a screenshot or GIF here: docs/hero.png -->
-<img src="docs/hero.png" alt="Tilak notch expanded on the Windows desktop" width="760">
-
+<video src="docs/hero.mp4" controls width="760"></video>   
 </div>
 
 ## What it is
